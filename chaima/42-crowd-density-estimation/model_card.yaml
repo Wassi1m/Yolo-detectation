@@ -1,9 +1,16 @@
 name: crowd-density-estimation
 owner: chaima
-task: comptage de personnes en zone + classification de densité (LOW/MEDIUM/HIGH)
-input_type: video          
-model: yolo26n.pt
-status: baseline            
-metrics: {}                  
+task: detection (person) -> count + positions; crowd level LOW/MEDIUM/HIGH computed from thresholds
+input_type: image
+model: person_yolo26s_v6.pt        
+status: evaluated
+metrics:                           
+  map50: 0.843
+  map50_95: 0.519
+  precision: 0.814
+  recall: 0.781
+  detection_accuracy: 0.658        
+  count_within_1: 0.830
+  count_mae: 0.94
+  specificity_empty_images: 0.775
 depends_on: []
- 
