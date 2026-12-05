@@ -1,22 +1,33 @@
-[project]
-name = "crowd-density-estimation"
-version = "0.1.0"
-description = "Estimation de densité de foule en zone définie via YOLO26"
-requires-python = ">=3.10"
-dependencies = [
-    "ultralytics>=8.4.0,<9",
-    "opencv-python>=4.9,<5",
-    "numpy>=1.26,<3",
-    "pyyaml>=6.0,<7",
-]
- 
-[project.scripts]
-crowd-density = "crowd_density.runner:main"
- 
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
- 
+
+[project]
+name = "crowd-density"
+version = "0.1.0"
+description = "Person detection (count + positions) and LOW/MEDIUM/HIGH crowd level, as a CLI and an API"
+requires-python = ">=3.10"
+dependencies = [
+    "ultralytics>=8.4,<9",
+    "numpy>=1.26",
+    "opencv-python>=4.9,<5",
+    "pyyaml>=6",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+eval = ["pandas>=2"]
+dev = ["pytest>=8", "httpx>=0.27", "pandas>=2"]
+
+[project.scripts]
+crowd-density = "crowd_density.runner:main"
+crowd-density-api = "crowd_density.api:main"
+crowd-density-train = "crowd_density.train:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
- 
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

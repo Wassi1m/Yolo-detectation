@@ -1,0 +1,16 @@
+dataset_dir: /kaggle/working/dataset_final   
+pretrained: yolo26s.pt
+imgsz: 640
+epochs: 80
+time: 1.3                
+batch: 32
+device: [0, 1]          
+workers: 4
+patience: 15
+optimizer: AdamW
+lr0: 0.001
+seed: 0
+project: /kaggle/working/runs
+name: v6_640             
+oversample: true         
+oversample_min_people: 6
